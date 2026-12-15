@@ -20,6 +20,7 @@ import com.bluebubbles.messaging.models.MethodCallHandlerImpl
 import com.bluebubbles.messaging.services.intents.InternalIntentReceiver
 import com.bluebubbles.messaging.services.system.PushShareTargetsHandler
 import com.bluebubbles.messaging.utils.Utils
+import com.bluebubbles.messaging.utils.VerificationCodeExtractor
 import io.flutter.plugin.common.MethodCall
 import io.flutter.plugin.common.MethodChannel
 
@@ -168,6 +169,27 @@ class CreateIncomingMessageNotification: MethodCallHandlerImpl() {
             PendingIntent.FLAG_IMMUTABLE
         )
 
+        val isZh = VerificationCodeExtractor.isChineseLocale(context)
+        val verificationCode = if (!messageIsFromMe) VerificationCodeExtractor.extract(messageText) else null
+
+        // intent and action for copying verification code (OTP)
+        val copyOtpAction = verificationCode?.let { code ->
+            val copyOtpIntent = PendingIntent.getBroadcast(
+                context,
+                notificationId + Constants.pendingIntentCopyOtpOffset,
+                Intent(context, InternalIntentReceiver::class.java)
+                    .putExtras(extras)
+                    .putExtra("notificationId", notificationId)
+                    .putExtra("verificationCode", code)
+                    .setType("CopyVerificationCode"),
+                PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
+            )
+            val copyTitle = if (isZh) "复制验证码 $code" else "Copy $code"
+            NotificationCompat.Action.Builder(0, copyTitle, copyOtpIntent)
+                .setShowsUserInterface(false)
+                .build()
+        }
+
         // intent and action for 'mark as read'
         val markAsReadIntent = PendingIntent.getBroadcast(
             context,
@@ -178,7 +200,8 @@ class CreateIncomingMessageNotification: MethodCallHandlerImpl() {
                 .setType("MarkChatRead"),
             PendingIntent.FLAG_MUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
         )
-        val markAsReadAction = NotificationCompat.Action.Builder(0, "Mark As Read", markAsReadIntent)
+        val markAsReadTitle = if (isZh) "标为已读" else "Mark As Read"
+        val markAsReadAction = NotificationCompat.Action.Builder(0, markAsReadTitle, markAsReadIntent)
             .setSemanticAction(NotificationCompat.Action.SEMANTIC_ACTION_MARK_AS_READ)
             .setShowsUserInterface(false)
             .build()
@@ -193,12 +216,13 @@ class CreateIncomingMessageNotification: MethodCallHandlerImpl() {
                 .setType("ReplyChat"),
             PendingIntent.FLAG_MUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
         )
-        val replyAction = NotificationCompat.Action.Builder(0, "Reply", replyIntent)
+        val replyTitle = if (isZh) "回复" else "Reply"
+        val replyAction = NotificationCompat.Action.Builder(0, replyTitle, replyIntent)
             .setSemanticAction(NotificationCompat.Action.SEMANTIC_ACTION_REPLY)
             .setShowsUserInterface(false)
             .setAllowGeneratedReplies(true)
             .extend(NotificationCompat.Action.WearableExtender().setHintDisplayActionInline(true))
-            .addRemoteInput(RemoteInput.Builder("text_reply").setLabel("Reply").build())
+            .addRemoteInput(RemoteInput.Builder("text_reply").setLabel(replyTitle).build())
             .build()
 
         // intent and action for 'like'
@@ -213,7 +237,11 @@ class CreateIncomingMessageNotification: MethodCallHandlerImpl() {
                 .setType("LikeMessage"),
             PendingIntent.FLAG_MUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
         )
-        val likeActionTitle = if (reactionType == "love") "Love" else "Like"
+        val likeActionTitle = if (reactionType == "love") {
+            if (isZh) "喜欢" else "Love"
+        } else {
+            if (isZh) "赞" else "Like"
+        }
         val likeAction = NotificationCompat.Action.Builder(0, likeActionTitle, likeIntent)
             .setSemanticAction(NotificationCompat.Action.SEMANTIC_ACTION_THUMBS_UP)
             .setShowsUserInterface(false)
@@ -245,6 +273,11 @@ class CreateIncomingMessageNotification: MethodCallHandlerImpl() {
             .setStyle(style)
             .setAllowSystemGeneratedContextualActions(true)
             .setColor(4888294)
+            .apply {
+                if (copyOtpAction != null) {
+                    addAction(copyOtpAction)
+                }
+            }
             .addAction(markAsReadAction)
             .addAction(replyAction)
             .addPerson(sender)
@@ -257,6 +290,11 @@ class CreateIncomingMessageNotification: MethodCallHandlerImpl() {
 
         // Build wearable extender
         val wearableExtender = NotificationCompat.WearableExtender()
+            .apply {
+                if (copyOtpAction != null) {
+                    addAction(copyOtpAction)
+                }
+            }
             .addAction(markAsReadAction)
             .addAction(replyAction)
         if (showReactionAction) {

@@ -6,11 +6,16 @@ import android.app.NotificationManager
 import android.app.PendingIntent
 import android.app.Person
 import android.content.BroadcastReceiver
+import android.content.ClipData
+import android.content.ClipboardManager
 import android.content.Context
 import android.content.Intent
 import android.os.Build
 import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
 import android.util.Log
+import android.widget.Toast
 import androidx.core.app.NotificationCompat
 import androidx.core.app.RemoteInput
 import com.bluebubbles.messaging.Constants
@@ -20,6 +25,7 @@ import com.bluebubbles.messaging.services.network.HttpService
 import com.bluebubbles.messaging.services.notifications.DeleteNotificationHandler
 import com.bluebubbles.messaging.services.rustpush.APNService
 import com.bluebubbles.messaging.utils.Utils
+import com.bluebubbles.messaging.utils.VerificationCodeExtractor
 import java.io.BufferedInputStream
 import java.io.DataInputStream
 import java.io.File
@@ -45,6 +51,23 @@ class InternalIntentReceiver: BroadcastReceiver() {
                 val tag: String? = intent.getStringExtra("tag")
                 DeleteNotificationHandler().deleteNotification(context, notificationId, tag)
                 DartWorkManager.createWorker(context, intent.type!!, hashMapOf("chatGuid" to chatGuid)) {}
+            }
+            "CopyVerificationCode" -> {
+                val code: String = intent.getStringExtra("verificationCode") ?: return
+                val notificationId: Int = intent.getIntExtra("notificationId", 0)
+                val chatGuid: String? = intent.getStringExtra("chatGuid")
+                val tag: String? = intent.getStringExtra("tag")
+                val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as? ClipboardManager
+                clipboard?.setPrimaryClip(ClipData.newPlainText("Verification Code", code))
+                val isZh = VerificationCodeExtractor.isChineseLocale(context)
+                val toastText = if (isZh) "已复制验证码: $code" else "Copied code: $code"
+                Handler(Looper.getMainLooper()).post {
+                    Toast.makeText(context.applicationContext, toastText, Toast.LENGTH_SHORT).show()
+                }
+                DeleteNotificationHandler().deleteNotification(context, notificationId, tag)
+                if (!chatGuid.isNullOrEmpty()) {
+                    DartWorkManager.createWorker(context, "MarkChatRead", hashMapOf("chatGuid" to chatGuid)) {}
+                }
             }
             "DeclineFaceTime" -> {
                 val callUuid: String? = intent.getStringExtra("callUuid")

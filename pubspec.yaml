@@ -228,6 +228,7 @@ dependency_overrides:
   intl: ^0.20.2 # firebase_dart
   meta: ^1.16.0 # flutter_markdown_plus
   path: ^1.9.1 # flutter_markdown_plus
+  permission_handler: ^12.0.1 # telephony_plus submodule pins ^11.3.1
   permission_handler_platform_interface: ^4.3.0 # BB permission_handler_windows
   permission_handler_windows: # https://github.com/Baseflow/flutter-permission-handler/issues/983
     git:
