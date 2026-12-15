@@ -263,7 +263,7 @@ class _ConversationPeekViewState extends State<ConversationPeekView>
             mouseCursor: MouseCursor.defer,
             dense: !kIsDesktop && !kIsWeb,
             title: Text(
-              widget.chat.isPinned! ? "Unpin" : "Pin",
+              widget.chat.isPinned! ? "Unpin".tr : "Pin".tr,
               style: context.theme.textTheme.bodyLarge!.copyWith(color: context.theme.colorScheme.onSurfaceVariant),
             ),
             trailing: Icon(
@@ -290,7 +290,7 @@ class _ConversationPeekViewState extends State<ConversationPeekView>
             mouseCursor: MouseCursor.defer,
             dense: !kIsDesktop && !kIsWeb,
             title: Text(
-              widget.chat.muteType == "mute" ? 'Show Alerts' : 'Hide Alerts',
+              widget.chat.muteType == "mute" ? 'Show Alerts'.tr : 'Hide Alerts'.tr,
               style: context.theme.textTheme.bodyLarge!.copyWith(color: context.theme.colorScheme.onSurfaceVariant),
             ),
             trailing: Icon(
@@ -317,7 +317,7 @@ class _ConversationPeekViewState extends State<ConversationPeekView>
             mouseCursor: MouseCursor.defer,
             dense: !kIsDesktop && !kIsWeb,
             title: Text(
-              widget.chat.hasUnreadMessage! ? 'Mark Read' : 'Mark Unread',
+              widget.chat.hasUnreadMessage! ? 'Mark Read'.tr : 'Mark Unread'.tr,
               style: context.theme.textTheme.bodyLarge!.copyWith(color: context.theme.colorScheme.onSurfaceVariant),
             ),
             trailing: Icon(
@@ -340,7 +340,7 @@ class _ConversationPeekViewState extends State<ConversationPeekView>
             mouseCursor: MouseCursor.defer,
             dense: !kIsDesktop && !kIsWeb,
             title: Text(
-              widget.chat.isArchived! ? 'Unarchive' : 'Archive',
+              widget.chat.isArchived! ? 'Unarchive'.tr : 'Archive'.tr,
               style: context.theme.textTheme.bodyLarge!.copyWith(color: context.theme.colorScheme.onSurfaceVariant),
             ),
             trailing: Icon(
@@ -381,7 +381,7 @@ class _ConversationPeekViewState extends State<ConversationPeekView>
             mouseCursor: MouseCursor.defer,
             dense: !kIsDesktop && !kIsWeb,
             title: Text(
-              'Delete',
+              'Delete'.tr,
               style: context.theme.textTheme.bodyLarge!.copyWith(color: context.theme.colorScheme.onSurfaceVariant),
             ),
             trailing: Icon(cupertino.CupertinoIcons.trash, color: context.theme.colorScheme.onSurfaceVariant),

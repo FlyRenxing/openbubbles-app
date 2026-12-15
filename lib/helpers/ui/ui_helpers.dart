@@ -4,6 +4,7 @@ import 'dart:ui' as ui;
 
 import 'package:bluebubbles/app/layouts/conversation_list/widgets/tile/conversation_tile.dart';
 import 'package:bluebubbles/helpers/helpers.dart';
+import 'package:bluebubbles/l10n/l10n.dart';
 import 'package:bluebubbles/database/models.dart';
 import 'package:bluebubbles/services/services.dart';
 import 'package:bluebubbles/utils/logger/logger.dart';
@@ -452,8 +453,8 @@ IconData getAttachmentIcon(String mimeType) {
 void showSnackbar(String title, String message,
     {int animationMs = 250, int durationMs = 1500, Function(GetSnackBar)? onTap, TextButton? button}) {
   Get.snackbar(
-    title,
-    message,
+    L10n.tr(title),
+    L10n.tr(message),
     snackPosition: SnackPosition.BOTTOM,
     colorText: Get.theme.colorScheme.onInverseSurface,
     backgroundColor: Get.theme.colorScheme.inverseSurface,
@@ -479,7 +480,7 @@ Future<void> showToast(String message, {bool isError = false}) async {
   }
   try {
     await Fluttertoast.showToast(
-      msg: message,
+      msg: L10n.tr(message),
       toastLength: isError ? Toast.LENGTH_LONG : Toast.LENGTH_SHORT,
       gravity: ToastGravity.BOTTOM,
     );

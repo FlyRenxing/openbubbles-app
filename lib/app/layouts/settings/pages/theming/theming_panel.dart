@@ -1,6 +1,7 @@
 import 'package:adaptive_theme/adaptive_theme.dart';
 import 'package:bluebubbles/app/layouts/settings/widgets/content/next_button.dart';
 import 'package:bluebubbles/helpers/helpers.dart';
+import 'package:bluebubbles/l10n/l10n.dart';
 import 'package:bluebubbles/utils/logger/logger.dart';
 import 'package:bluebubbles/utils/window_effects.dart';
 import 'package:bluebubbles/app/layouts/settings/pages/theming/avatar/custom_avatar_color_panel.dart';
@@ -78,6 +79,22 @@ class _ThemingPanelState extends CustomState<ThemingPanel, void, ThemingPanelCon
                       title: "App Theme",
                       secondaryColor: headerColor,
                     ),
+                    const SettingsDivider(padding: EdgeInsets.only(left: 16.0)),
+                    Obx(() => SettingsOptions<AppLocaleOption>(
+                          initial: AppLocaleService.instance.currentOption.value,
+                          onChanged: (val) async {
+                            if (val == null) return;
+                            await AppLocaleService.instance.setOption(val);
+                            setState(() {});
+                          },
+                          options: AppLocaleOption.values,
+                          textProcessing: (val) => val.label,
+                          capitalize: false,
+                          useCupertino: false,
+                          title: "Language",
+                          subtitle: "Choose the display language for the app",
+                          secondaryColor: headerColor,
+                        )),
                     if (!kIsWeb) const SettingsDivider(padding: EdgeInsets.only(left: 16.0)),
                     if (!kIsWeb)
                       SettingsTile(

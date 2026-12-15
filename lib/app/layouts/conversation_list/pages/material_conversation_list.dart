@@ -1,4 +1,5 @@
 import 'package:bluebubbles/helpers/helpers.dart';
+import 'package:bluebubbles/l10n/l10n.dart';
 import 'package:bluebubbles/app/layouts/conversation_list/pages/conversation_list.dart';
 import 'package:bluebubbles/app/layouts/conversation_list/widgets/conversation_list_fab.dart';
 import 'package:bluebubbles/app/layouts/conversation_list/widgets/header/material_header.dart';
@@ -106,7 +107,7 @@ class _MaterialConversationListState extends State<MaterialConversationList> {
                           Padding(
                             padding: const EdgeInsets.all(8.0),
                             child: Text(
-                              !loaded
+                              L10n.tr(!loaded
                                   ? "Loading chats..."
                                   : showArchived
                                       ? "You have no archived chats"
@@ -114,7 +115,7 @@ class _MaterialConversationListState extends State<MaterialConversationList> {
                                           ? "You have no messages from unknown senders :)"
                                           : showDeleted
                                               ? "You have no deleted chats"
-                                              : "Future chats will show here",
+                                              : "Future chats will show here"),
                               style: context.theme.textTheme.labelLarge,
                               textAlign: TextAlign.center,
                             ),

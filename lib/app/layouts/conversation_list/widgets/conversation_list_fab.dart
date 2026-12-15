@@ -104,7 +104,7 @@ class _ConversationListFABState extends CustomState<ConversationListFAB, void, C
               mainAxisAlignment: MainAxisAlignment.end,
               children: [
                 if (ChatsSvc.isEmpty && ChatsSvc.loadedFirstChatBatch.value)
-                  Text("Start a Chat >", style: context.textTheme.labelLarge?.copyWith(color: Colors.white)),
+                  Text("Start a Chat >".tr, style: context.textTheme.labelLarge?.copyWith(color: Colors.white)),
                 if (ChatsSvc.isEmpty) const SizedBox(width: 16),
                 InkWell(
                   onLongPress: isIOS || !SettingsSvc.settings.cameraFAB.value || kIsWeb || kIsDesktop
@@ -161,7 +161,7 @@ class _ConversationListFABState extends CustomState<ConversationListFAB, void, C
               mainAxisAlignment: MainAxisAlignment.end,
               children: [
                 if (ChatsSvc.isEmpty && ChatsSvc.loadedFirstChatBatch.value)
-                  Text("Start a Chat >", style: context.textTheme.labelLarge?.copyWith(color: Colors.white)),
+                  Text("Start a Chat >".tr, style: context.textTheme.labelLarge?.copyWith(color: Colors.white)),
                 if (ChatsSvc.isEmpty) const SizedBox(width: 16),
                 InkWell(
                   onLongPress: isIOS || !SettingsSvc.settings.cameraFAB.value || kIsWeb || kIsDesktop
@@ -343,7 +343,7 @@ class _MaterialComposeFAB extends StatelessWidget {
                         child: Padding(
                           padding: const EdgeInsets.only(left: 10),
                           child: Text(
-                            'Start chat',
+                            'Start chat'.tr,
                             style: context.theme.textTheme.labelLarge!.copyWith(
                               color: fgColor,
                               fontWeight: FontWeight.w600,

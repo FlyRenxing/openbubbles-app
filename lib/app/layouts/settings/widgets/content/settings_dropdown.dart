@@ -1,6 +1,7 @@
 import 'package:bluebubbles/app/layouts/settings/widgets/content/settings_leading_icon.dart';
 import 'package:bluebubbles/helpers/types/constants.dart';
 import 'package:bluebubbles/helpers/ui/theme_helpers.dart';
+import 'package:bluebubbles/l10n/l10n.dart';
 import 'package:bluebubbles/services/services.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -42,9 +43,12 @@ class SettingsOptions<T extends Object> extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (SettingsSvc.settings.skin.value == Skins.iOS && useCupertino) {
-      final texts = options.map((e) => Text(capitalize ? textProcessing!(e).capitalize! : textProcessing!(e),
-          style: context.theme.textTheme.bodyLarge!
-              .copyWith(color: e == initial ? context.theme.colorScheme.onPrimary : null)));
+      final texts = options.map((e) {
+        final raw = capitalize ? textProcessing!(e).capitalize! : textProcessing!(e);
+        return Text(L10n.tr(raw),
+            style: context.theme.textTheme.bodyLarge!
+                .copyWith(color: e == initial ? context.theme.colorScheme.onPrimary : null));
+      });
       final map = Map<T, Widget>.fromIterables(options, cupertinoCustomWidgets ?? texts);
       return Container(
         padding: const EdgeInsets.symmetric(horizontal: 13),
@@ -86,14 +90,14 @@ class SettingsOptions<T extends Object> extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      title,
+                      L10n.tr(title),
                       style: context.theme.textTheme.bodyLarge,
                     ),
                     (subtitle != null)
                         ? Padding(
                             padding: const EdgeInsets.only(top: 3.0),
                             child: Text(
-                              subtitle ?? "",
+                              L10n.tr(subtitle ?? ""),
                               style: context.theme.textTheme.bodySmall!
                                   .copyWith(color: context.theme.colorScheme.onSurfaceVariant),
                             ),
@@ -126,7 +130,7 @@ class SettingsOptions<T extends Object> extends StatelessWidget {
                             value: e,
                             child: materialCustomWidgets?.call(e) ??
                                 Text(
-                                  capitalize ? textProcessing!(e).capitalize! : textProcessing!(e),
+                                  L10n.tr(capitalize ? textProcessing!(e).capitalize! : textProcessing!(e)),
                                   style: context.theme.textTheme.bodyLarge,
                                 ),
                           );

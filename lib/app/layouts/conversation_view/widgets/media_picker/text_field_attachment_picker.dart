@@ -7,6 +7,7 @@ import 'package:bluebubbles/app/layouts/conversation_view/widgets/message/intera
 import 'package:bluebubbles/utils/logger/logger.dart';
 import 'package:bluebubbles/utils/share.dart';
 import 'package:bluebubbles/helpers/helpers.dart';
+import 'package:bluebubbles/l10n/l10n.dart';
 import 'package:bluebubbles/app/layouts/conversation_view/widgets/media_picker/attachment_picker_file.dart';
 import 'package:bluebubbles/app/wrappers/theme_switcher.dart';
 import 'package:bluebubbles/database/global/payload_data.dart';
@@ -85,7 +86,7 @@ class AttachmentPickerState extends State<AttachmentPicker> with ThemeHelpers {
       context: context,
       builder: (_) {
         return AlertDialog(
-          title: Text("New Poll", style: context.theme.textTheme.titleLarge),
+          title: Text("New Poll".tr, style: context.theme.textTheme.titleLarge),
           backgroundColor: context.theme.colorScheme.surfaceContainerHighest,
           content: SingleChildScrollView(
             child: StatefulBuilder(
@@ -93,7 +94,7 @@ class AttachmentPickerState extends State<AttachmentPicker> with ThemeHelpers {
                 mainAxisSize: MainAxisSize.min,
                 children: optionControllers
                     .mapIndexed((i, c) => [
-                          if (i == 0) const Text("Requires iOS 26 or above."),
+                          if (i == 0) Text("Requires iOS 26 or above.".tr),
                           const SizedBox(height: 10),
                           TextField(
                             controller: c,
@@ -121,12 +122,12 @@ class AttachmentPickerState extends State<AttachmentPicker> with ThemeHelpers {
           ),
           actions: [
             TextButton(
-              child: Text("Cancel",
+              child: Text("Cancel".tr,
                   style: context.theme.textTheme.bodyLarge!.copyWith(color: context.theme.colorScheme.primary)),
               onPressed: () => Navigator.of(context, rootNavigator: true).pop(),
             ),
             TextButton(
-              child: Text("OK",
+              child: Text("OK".tr,
                   style: context.theme.textTheme.bodyLarge!.copyWith(color: context.theme.colorScheme.primary)),
               onPressed: () async {
                 final handle = RustPushBBUtils.rustHandleToBB(await controller.chat.ensureHandle());
@@ -790,7 +791,7 @@ class _QuickActionItemState extends State<_QuickActionItem> {
               const SizedBox(width: 10),
               Expanded(
                 child: Text(
-                  widget.label,
+                  L10n.tr(widget.label),
                   style: context.theme.textTheme.bodyMedium,
                   overflow: TextOverflow.ellipsis,
                 ),

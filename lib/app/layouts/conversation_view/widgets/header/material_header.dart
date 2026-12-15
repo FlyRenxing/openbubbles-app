@@ -198,7 +198,7 @@ class MaterialHeader extends StatelessWidget implements PreferredSizeWidget {
                       PopupMenuItem(
                         value: 0,
                         child: Text(
-                          'Details',
+                          'Details'.tr,
                           style: context.textTheme.bodyLarge!.apply(color: context.theme.colorScheme.onSurfaceVariant),
                         ),
                       ),
@@ -206,7 +206,7 @@ class MaterialHeader extends StatelessWidget implements PreferredSizeWidget {
                         PopupMenuItem(
                           value: 1,
                           child: Text(
-                            controller.chat.isArchived! ? 'Unarchive' : 'Archive',
+                            controller.chat.isArchived! ? 'Unarchive'.tr : 'Archive'.tr,
                             style:
                                 context.textTheme.bodyLarge!.apply(color: context.theme.colorScheme.onSurfaceVariant),
                           ),
@@ -215,7 +215,7 @@ class MaterialHeader extends StatelessWidget implements PreferredSizeWidget {
                         PopupMenuItem(
                           value: 2,
                           child: Text(
-                            'Delete',
+                            'Delete'.tr,
                             style:
                                 context.textTheme.bodyLarge!.apply(color: context.theme.colorScheme.onSurfaceVariant),
                           ),
@@ -223,7 +223,7 @@ class MaterialHeader extends StatelessWidget implements PreferredSizeWidget {
                       PopupMenuItem(
                         value: 3,
                         child: Text(
-                          'Bookmarks',
+                          'Bookmarks'.tr,
                           style: context.textTheme.bodyLarge!.apply(color: context.theme.colorScheme.onSurfaceVariant),
                         ),
                       ),

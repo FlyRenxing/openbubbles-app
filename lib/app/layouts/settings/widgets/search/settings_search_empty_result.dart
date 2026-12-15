@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 
 class EmptySearchResult extends StatelessWidget {
   final String searchQuery;
@@ -20,7 +21,7 @@ class EmptySearchResult extends StatelessWidget {
             ),
             const SizedBox(height: 8.0),
             Text(
-              'No Results for "$searchQuery"',
+              'No Results for "@query"'.trParams({'query': searchQuery}),
               style: const TextStyle(
                 fontWeight: FontWeight.bold,
                 fontSize: 16.0,

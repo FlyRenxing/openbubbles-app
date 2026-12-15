@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:bluebubbles/helpers/ui/theme_helpers.dart';
+import 'package:bluebubbles/l10n/l10n.dart';
 import 'package:bluebubbles/app/layouts/setup/setup_view.dart';
 import 'package:bluebubbles/services/services.dart';
 import 'package:flutter/material.dart';
@@ -119,7 +120,7 @@ class PageContent extends StatelessWidget {
             alignment: Alignment.centerLeft,
             child: SizedBox(
               width: context.width * 3 / 4,
-              child: Text(title,
+              child: Text(L10n.tr(title),
                   style: (isDumb ? context.theme.textTheme.headlineSmall! : context.theme.textTheme.displayMedium!)
                       .apply(
                         fontWeightDelta: 2,
@@ -133,7 +134,7 @@ class PageContent extends StatelessWidget {
           padding: const EdgeInsets.all(8.0),
           child: Align(
             alignment: Alignment.centerLeft,
-            child: Text(subtitle,
+            child: Text(L10n.tr(subtitle),
                 style: (isDumb ? context.theme.textTheme.bodyMedium! : context.theme.textTheme.bodyLarge!)
                     .apply(
                       fontSizeDelta: isDumb ? 0 : 1.5,
@@ -214,7 +215,7 @@ class PageButtons extends StatelessWidget {
                         children: [
                           Icon(Icons.arrow_back, color: context.theme.colorScheme.onSurface, size: 20),
                           const SizedBox(width: 10),
-                          Text("Back",
+                          Text("Back".tr,
                               style: context.theme.textTheme.bodyLarge!
                                   .apply(fontSizeFactor: 1.1, color: context.theme.colorScheme.onSurface)),
                         ],
@@ -255,7 +256,7 @@ class PageButtons extends StatelessWidget {
                     children: [
                       Padding(
                         padding: const EdgeInsets.only(right: 30.0),
-                        child: Text("Next",
+                        child: Text("Next".tr,
                             style: context.theme.textTheme.bodyLarge!.apply(fontSizeFactor: 1.1, color: Colors.white)),
                       ),
                       Positioned(

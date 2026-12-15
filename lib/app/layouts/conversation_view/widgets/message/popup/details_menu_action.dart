@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:bluebubbles/helpers/helpers.dart';
+import 'package:bluebubbles/l10n/l10n.dart';
 import 'package:bluebubbles/services/backend/settings/settings_service.dart';
 import 'package:flutter/cupertino.dart' show CupertinoIcons;
 import 'package:flutter/foundation.dart';
@@ -191,7 +192,7 @@ class CustomDetailsMenuActionWidget extends StatelessWidget {
           mouseCursor: MouseCursor.defer,
           dense: !kIsDesktop && !kIsWeb,
           title: Text(
-            title,
+            L10n.tr(title),
             style: context.theme.textTheme.bodyLarge!.copyWith(color: color),
           ),
           trailing: Icon(

@@ -1,4 +1,5 @@
 import 'package:bluebubbles/helpers/helpers.dart';
+import 'package:bluebubbles/l10n/l10n.dart';
 import 'package:bluebubbles/services/services.dart';
 import 'package:intl/intl.dart';
 
@@ -16,14 +17,14 @@ String buildDate(DateTime? dateTime) {
       SettingsSvc.settings.use24HrFormat.value ? DateFormat.Hm().format(dateTime) : DateFormat.jm().format(dateTime);
   String date;
   if (SettingsSvc.settings.skin.value != Skins.iOS && DateTime.now().difference(dateTime.toLocal()).inMinutes < 1) {
-    date = "Just Now";
+    date = L10n.tr("Just Now");
   } else if (SettingsSvc.settings.skin.value != Skins.iOS &&
       DateTime.now().difference(dateTime.toLocal()).inHours < 1) {
-    date = "${DateTime.now().difference(dateTime.toLocal()).inMinutes} min";
+    date = L10n.tr("${DateTime.now().difference(dateTime.toLocal()).inMinutes} min");
   } else if (dateTime.isToday()) {
     date = time;
   } else if (SettingsSvc.settings.skin.value == Skins.iOS && dateTime.isYesterday()) {
-    date = "Yesterday";
+    date = L10n.tr("Yesterday");
   } else if (DateTime.now().difference(dateTime.toLocal()).inDays <= 7) {
     date =
         "${DateFormat(SettingsSvc.settings.skin.value != Skins.iOS ? "EEE" : "EEEE").format(dateTime)}${SettingsSvc.settings.skin.value != Skins.iOS ? " $time" : ""}";
@@ -44,9 +45,9 @@ String buildChatListDateMaterial(DateTime? dateTime) {
   if (dateTime == null || dateTime.millisecondsSinceEpoch == 0) return "";
   String date;
   if (DateTime.now().difference(dateTime.toLocal()).inMinutes < 1) {
-    date = "Just Now";
+    date = L10n.tr("Just Now");
   } else if (DateTime.now().difference(dateTime.toLocal()).inHours < 1) {
-    date = "${DateTime.now().difference(dateTime.toLocal()).inMinutes} min";
+    date = L10n.tr("${DateTime.now().difference(dateTime.toLocal()).inMinutes} min");
   } else if (DateTime.now().difference(dateTime.toLocal()).inDays <= 7) {
     date = DateFormat("EEE").format(dateTime);
   } else if (SettingsSvc.settings.skin.value == Skins.Material &&
@@ -85,9 +86,9 @@ String buildFullDate(DateTime time, {bool includeTime = true, bool useTodayYeste
     if (SettingsSvc.settings.use24HrFormat.value) {
       if (useTodayYesterday) {
         if (time.isToday()) {
-          date = "Today, ${DateFormat.Hm().format(time)}";
+          date = "${L10n.tr("Today")}, ${DateFormat.Hm().format(time)}";
         } else if (time.isYesterday()) {
-          date = "Yesterday, ${DateFormat.Hm().format(time)}";
+          date = "${L10n.tr("Yesterday")}, ${DateFormat.Hm().format(time)}";
         } else {
           date = DateFormat.yMd().add_Hm().format(time);
         }
@@ -97,9 +98,9 @@ String buildFullDate(DateTime time, {bool includeTime = true, bool useTodayYeste
     } else {
       if (useTodayYesterday) {
         if (time.isToday()) {
-          date = "Today, ${DateFormat.jm().format(time)}";
+          date = "${L10n.tr("Today")}, ${DateFormat.jm().format(time)}";
         } else if (time.isYesterday()) {
-          date = "Yesterday, ${DateFormat.jm().format(time)}";
+          date = "${L10n.tr("Yesterday")}, ${DateFormat.jm().format(time)}";
         } else {
           date = DateFormat.yMd().add_jm().format(time);
         }
@@ -110,9 +111,9 @@ String buildFullDate(DateTime time, {bool includeTime = true, bool useTodayYeste
   } else {
     if (useTodayYesterday) {
       if (time.isToday()) {
-        date = "Today";
+        date = L10n.tr("Today");
       } else if (time.isYesterday()) {
-        date = "Yesterday";
+        date = L10n.tr("Yesterday");
       } else {
         date = DateFormat.yMd().format(time);
       }

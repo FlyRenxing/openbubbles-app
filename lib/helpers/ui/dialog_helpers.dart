@@ -1,5 +1,6 @@
 import 'package:bluebubbles/app/components/custom/custom_cupertino_alert_dialog.dart';
 import 'package:bluebubbles/helpers/types/constants.dart';
+import 'package:bluebubbles/l10n/l10n.dart';
 import 'package:bluebubbles/services/services.dart';
 import 'package:flutter/cupertino.dart' hide CupertinoAlertDialog, CupertinoDialogAction;
 import 'package:flutter/material.dart';
@@ -43,7 +44,7 @@ Future<T?> showBBDialog<T>({
   bool barrierDismissible = true,
 }) {
   final skin = SettingsSvc.settings.skin.value;
-  final bodyWidget = content ?? (body != null ? Text(body) : null);
+  final bodyWidget = content ?? (body != null ? Text(L10n.tr(body)) : null);
 
   if (skin == Skins.iOS) {
     return showDialog<T>(
@@ -57,7 +58,7 @@ Future<T?> showBBDialog<T>({
         data: CupertinoThemeData(brightness: Theme.of(ctx).brightness),
         child: CupertinoAlertDialog(
           backgroundColor: Theme.of(ctx).colorScheme.surfaceContainerHighest,
-          title: title != null ? Text(title) : null,
+          title: title != null ? Text(L10n.tr(title)) : null,
           // Wrap in a transparent Material so that Material widgets (e.g.
           // TextField) embedded in custom content can find their ancestor.
           content: bodyWidget != null ? Material(type: MaterialType.transparency, child: bodyWidget) : null,
@@ -67,7 +68,7 @@ Future<T?> showBBDialog<T>({
                   isDestructiveAction: a.isDestructive,
                   isDefaultAction: a.isDefault,
                   onPressed: a.onPressed,
-                  child: Text(a.text),
+                  child: Text(L10n.tr(a.text)),
                 ),
               )
               .toList(),
@@ -82,7 +83,7 @@ Future<T?> showBBDialog<T>({
     barrierDismissible: barrierDismissible,
     useRootNavigator: true,
     builder: (ctx) => AlertDialog(
-      title: title != null ? Text(title, style: ctx.textTheme.titleLarge) : null,
+      title: title != null ? Text(L10n.tr(title), style: ctx.textTheme.titleLarge) : null,
       content: bodyWidget,
       backgroundColor: ctx.colorScheme.surfaceContainerHighest,
       actions: actions
@@ -90,7 +91,7 @@ Future<T?> showBBDialog<T>({
             (a) => TextButton(
               onPressed: a.onPressed,
               child: Text(
-                a.text,
+                L10n.tr(a.text),
                 style: ctx.textTheme.bodyLarge!.copyWith(
                   color: a.color ?? ctx.colorScheme.primary,
                 ),

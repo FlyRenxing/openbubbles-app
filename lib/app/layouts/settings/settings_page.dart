@@ -7,6 +7,7 @@ import 'package:bluebubbles/app/layouts/settings/widgets/search/settings_search_
 import 'package:bluebubbles/app/layouts/settings/widgets/settings_widgets.dart';
 import 'package:bluebubbles/app/wrappers/tablet_mode_wrapper.dart';
 import 'package:bluebubbles/helpers/helpers.dart';
+import 'package:bluebubbles/l10n/l10n.dart';
 import 'package:bluebubbles/services/network/backend_service.dart';
 import 'package:bluebubbles/services/services.dart';
 import 'package:flutter/cupertino.dart';
@@ -117,9 +118,9 @@ class _SettingsPageState extends State<SettingsPage> with ThemeHelpers {
                               final item = settingsItemList[i];
                               if (item is SearchableSettingItem) {
                                 // Flat item (SearchableSettingItem)
-                                final titleMatches = item.title.toLowerCase().contains(lowerQuery);
+                                final titleMatches = L10n.matchesQuery(item.title, lowerQuery);
                                 final tagMatches = item.searchTags.any(
-                                  (tag) => tag.toLowerCase().contains(lowerQuery),
+                                  (tag) => L10n.matchesQuery(tag, lowerQuery),
                                 );
 
                                 // Check if this is a header (contains SettingsHeader widget)
@@ -132,9 +133,9 @@ class _SettingsPageState extends State<SettingsPage> with ThemeHelpers {
                                   if (nextItem is SettingsSection && nextItem.searchableSettingsItems != null) {
                                     // Only show header if the section has matching items
                                     shouldShowHeader = nextItem.searchableSettingsItems!.any((childItem) {
-                                      final childTitleMatches = childItem.title.toLowerCase().contains(lowerQuery);
+                                      final childTitleMatches = L10n.matchesQuery(childItem.title, lowerQuery);
                                       final childTagMatches = childItem.searchTags.any(
-                                        (tag) => tag.toLowerCase().contains(lowerQuery),
+                                        (tag) => L10n.matchesQuery(tag, lowerQuery),
                                       );
                                       return childTitleMatches || childTagMatches;
                                     });
@@ -146,7 +147,7 @@ class _SettingsPageState extends State<SettingsPage> with ThemeHelpers {
 
                                   if (searchQuery.isNotEmpty) {
                                     final matchingTags = item.searchTags.where(
-                                      (tag) => tag.toLowerCase().contains(lowerQuery),
+                                      (tag) => L10n.matchesQuery(tag, lowerQuery),
                                     );
 
                                     for (final tag in matchingTags) {
@@ -164,9 +165,9 @@ class _SettingsPageState extends State<SettingsPage> with ThemeHelpers {
 
                                 if (item.searchableSettingsItems != null) {
                                   final matchingItems = item.searchableSettingsItems!.where((childItem) {
-                                    final titleMatches = childItem.title.toLowerCase().contains(lowerQuery);
+                                    final titleMatches = L10n.matchesQuery(childItem.title, lowerQuery);
                                     final tagMatches = childItem.searchTags.any(
-                                      (tag) => tag.toLowerCase().contains(lowerQuery),
+                                      (tag) => L10n.matchesQuery(tag, lowerQuery),
                                     );
                                     return titleMatches || tagMatches;
                                   }).toList();
@@ -185,7 +186,7 @@ class _SettingsPageState extends State<SettingsPage> with ThemeHelpers {
                                     // Add breadcrumbs for matching child tags
                                     for (final matchingItem in matchingItems) {
                                       final matchingTags = matchingItem.searchTags.where(
-                                        (tag) => tag.toLowerCase().contains(lowerQuery),
+                                        (tag) => L10n.matchesQuery(tag, lowerQuery),
                                       );
 
                                       for (final tag in matchingTags) {

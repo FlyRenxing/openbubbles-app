@@ -90,7 +90,7 @@ class NotificationsSilencedBanner extends StatelessWidget {
                         ),
                       ),
                       Text(
-                        " ${chat.getTitle()} has notifications silenced",
+                        " ${chat.getTitle()}${" has notifications silenced".tr}",
                         style: context.theme.textTheme.bodyLarge!.copyWith(
                             color: _showNotifyAnyways ? context.theme.colorScheme.outline : Colors.deepPurple),
                       ),
@@ -133,7 +133,7 @@ class _NotifyAnywayButton extends StatelessWidget {
         latestMessage?.didNotifyRecipient == false) {
       return TextButton(
         child: Text(
-          "Notify Anyway",
+          "Notify Anyway".tr,
           style: context.theme.textTheme.labelLarge!.copyWith(color: Colors.deepPurple),
         ),
         style: TextButton.styleFrom(
@@ -195,7 +195,7 @@ class ReportJunkBanner extends StatelessWidget {
                           .copyWith(color: context.theme.colorScheme.outline, fontWeight: FontWeight.normal),
                       children: [
                         TextSpan(
-                          text: "This sender is not in your contacts\n",
+                          text: "This sender is not in your contacts\n".tr,
                           style: context.theme.textTheme.labelMedium!.copyWith(
                             fontWeight: FontWeight.w600,
                             color: context.theme.colorScheme.outline,
@@ -203,7 +203,7 @@ class ReportJunkBanner extends StatelessWidget {
                           ),
                         ),
                         TextSpan(
-                          text: "Report Junk",
+                          text: "Report Junk".tr,
                           style: context.theme.textTheme.labelMedium!
                               .copyWith(fontWeight: FontWeight.w600, color: context.theme.primaryColor),
                         ),
@@ -216,18 +216,18 @@ class ReportJunkBanner extends StatelessWidget {
                       builder: (BuildContext dialogContext) {
                         return AlertDialog(
                           title: Text(
-                            "Report junk?",
+                            "Report junk?".tr,
                             style: dialogContext.theme.textTheme.titleLarge,
                           ),
                           backgroundColor: dialogContext.theme.colorScheme.surface,
                           content: Text(
-                            "You can report this message to Apple.",
+                            "You can report this message to Apple.".tr,
                             style: dialogContext.theme.textTheme.bodyLarge,
                           ),
                           actions: <Widget>[
                             TextButton(
                               child: Text(
-                                "Cancel",
+                                "Cancel".tr,
                                 style: dialogContext.theme.textTheme.bodyLarge!
                                     .copyWith(color: dialogContext.theme.colorScheme.primary),
                               ),
@@ -237,7 +237,7 @@ class ReportJunkBanner extends StatelessWidget {
                             ),
                             TextButton(
                               child: Text(
-                                "Delete and Report",
+                                "Delete and Report".tr,
                                 style: dialogContext.theme.textTheme.bodyLarge!
                                     .copyWith(color: dialogContext.theme.colorScheme.primary),
                               ),

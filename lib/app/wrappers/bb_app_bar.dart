@@ -1,4 +1,5 @@
 import 'package:bluebubbles/helpers/helpers.dart';
+import 'package:bluebubbles/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
@@ -105,7 +106,7 @@ class BBAppBar extends StatelessWidget implements PreferredSizeWidget {
     final effectiveCenterTitle = centerTitle ?? context.iOS;
     final effectiveSurfaceTint = surfaceTintColor ?? context.theme.colorScheme.primary;
     final effectiveTitle =
-        title ?? (titleText != null ? Text(titleText!, style: titleStyle ?? context.theme.textTheme.titleLarge) : null);
+        title ?? (titleText != null ? Text(L10n.tr(titleText!), style: titleStyle ?? context.theme.textTheme.titleLarge) : null);
 
     return AppBar(
       title: effectiveTitle,

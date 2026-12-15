@@ -39,7 +39,7 @@ class _RecipientChipsRowState extends State<RecipientChipsRow> {
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
           Text(
-            'To: ',
+            'To: '.tr,
             style: context.theme.textTheme.bodyMedium!.copyWith(color: context.theme.colorScheme.outline),
           ),
           Expanded(
@@ -112,7 +112,7 @@ class _RecipientChipsRowState extends State<RecipientChipsRow> {
                             maxLines: 1,
                             keyboardType: TextInputType.text,
                             textInputAction: TextInputAction.done,
-                            placeholder: 'Name or number',
+                            placeholder: 'Name or number'.tr,
                             placeholderStyle: context.theme.textTheme.bodyMedium!.copyWith(
                               color: context.theme.colorScheme.outline,
                             ),

@@ -1,4 +1,5 @@
 import 'package:bluebubbles/helpers/helpers.dart';
+import 'package:bluebubbles/l10n/l10n.dart';
 import 'package:bluebubbles/app/wrappers/bb_app_bar.dart';
 import 'package:bluebubbles/app/wrappers/bb_scaffold.dart';
 import 'package:bluebubbles/app/wrappers/scrollbar_wrapper.dart';
@@ -112,7 +113,7 @@ class SettingsScaffold extends StatelessWidget {
                                         curve: const Interval(0.3, 1.0, curve: Curves.easeIn),
                                       )),
                                       child: Center(
-                                          child: Text(title,
+                                          child: Text(L10n.tr(title),
                                               style: context.theme.textTheme.displaySmall!
                                                   .copyWith(color: context.theme.colorScheme.onSurface),
                                               textAlign: TextAlign.center)),
@@ -130,7 +131,7 @@ class SettingsScaffold extends StatelessWidget {
                                           child: Align(
                                             alignment: Alignment.centerLeft,
                                             child: Text(
-                                              title,
+                                              L10n.tr(title),
                                               style: context.theme.textTheme.titleLarge,
                                             ),
                                           ),
@@ -177,7 +178,7 @@ class SettingsScaffold extends StatelessWidget {
                                 child: Padding(
                                   padding: EdgeInsets.only(
                                       bottom: 8.0, left: SettingsSvc.settings.skin.value == Skins.iOS ? 30 : 15),
-                                  child: Text(initialHeader!.psCapitalize,
+                                  child: Text(L10n.tr(initialHeader!).psCapitalize,
                                       style: SettingsSvc.settings.skin.value == Skins.iOS
                                           ? iosSubtitle
                                           : materialSubtitle),

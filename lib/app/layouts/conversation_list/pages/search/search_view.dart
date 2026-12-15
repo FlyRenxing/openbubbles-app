@@ -78,7 +78,8 @@ class SearchViewState extends State<SearchView> with ThemeHelpers {
   }
 
   Future<void> search(String newSearch) async {
-    if (isSearching.value || isNullOrEmpty(newSearch) || newSearch.length < 3) return;
+    final hasNonAscii = newSearch.runes.any((r) => r > 127);
+    if (isSearching.value || isNullOrEmpty(newSearch) || (!hasNonAscii && newSearch.length < 3)) return;
     focusNode.unfocus();
     noResults.value = false;
     currentSearchTerm.value = newSearch;
@@ -182,7 +183,7 @@ class SearchViewState extends State<SearchView> with ThemeHelpers {
                           const SizedBox(width: 10),
                           Expanded(
                               child: Text(
-                            "Enter at least 3 characters to begin a search",
+                            "Enter at least 3 characters to begin a search".tr,
                             style: context.theme.textTheme.bodySmall!
                                 .copyWith(color: context.theme.colorScheme.onSurfaceVariant),
                           )),
@@ -201,7 +202,7 @@ class SearchViewState extends State<SearchView> with ThemeHelpers {
                           focusNode: focusNode,
                           padding: const EdgeInsets.symmetric(horizontal: 15.0, vertical: 10),
                           controller: textEditingController,
-                          placeholder: "Enter a search term...",
+                          placeholder: "Enter a search term...".tr,
                           autofocus: true,
                           style: context.theme.textTheme.bodyLarge,
                           placeholderStyle:
@@ -324,22 +325,22 @@ class SearchViewState extends State<SearchView> with ThemeHelpers {
                               currentSearch.value = null;
                             },
                             children: [
-                              const Row(
+                              Row(
                                 children: [
                                   Padding(
-                                    padding: EdgeInsets.all(8.0),
-                                    child: Text("Search Device"),
+                                    padding: const EdgeInsets.all(8.0),
+                                    child: Text("Search Device".tr),
                                   ),
-                                  Icon(Icons.storage_outlined, size: 16),
+                                  const Icon(Icons.storage_outlined, size: 16),
                                 ],
                               ),
-                              const Row(
+                              Row(
                                 children: [
                                   Padding(
-                                    padding: EdgeInsets.all(8.0),
-                                    child: Text("Search Mac"),
+                                    padding: const EdgeInsets.all(8.0),
+                                    child: Text("Search Mac".tr),
                                   ),
-                                  Icon(Icons.cloud_outlined, size: 16),
+                                  const Icon(Icons.cloud_outlined, size: 16),
                                 ],
                               ),
                             ],
@@ -350,7 +351,7 @@ class SearchViewState extends State<SearchView> with ThemeHelpers {
                     if (!isSearching.value && noResults.value)
                       Padding(
                           padding: const EdgeInsets.only(top: 25.0),
-                          child: Center(child: Text("No results found!", style: context.theme.textTheme.bodyLarge))),
+                          child: Center(child: Text("No results found!".tr, style: context.theme.textTheme.bodyLarge))),
                   ]),
                 ),
                 if (!isSearching.value && currentSearch.value != null)
@@ -493,7 +494,7 @@ class SearchViewState extends State<SearchView> with ThemeHelpers {
                   child: Column(children: [
                     Center(
                         child: Text(
-                      "Search Filters",
+                      "Search Filters".tr,
                       style: context.theme.textTheme.headlineSmall,
                     )),
                     Material(
@@ -523,7 +524,7 @@ class SearchViewState extends State<SearchView> with ThemeHelpers {
                                               fontWeight: FontWeight.normal,
                                               color: context.theme.colorScheme.onSurface),
                                           overflow: TextOverflow.ellipsis)
-                                      : Text('Filter by Date',
+                                      : Text('Filter by Date'.tr,
                                           style: TextStyle(
                                               fontSize: 14,
                                               fontWeight: FontWeight.normal,
@@ -571,7 +572,7 @@ class SearchViewState extends State<SearchView> with ThemeHelpers {
                                               fontWeight: FontWeight.normal,
                                               color: context.theme.colorScheme.onSurface),
                                           overflow: TextOverflow.ellipsis)
-                                      : Text('Filter by Chat',
+                                      : Text('Filter by Chat'.tr,
                                           style: TextStyle(
                                               fontSize: 14,
                                               fontWeight: FontWeight.normal,
@@ -613,7 +614,7 @@ class SearchViewState extends State<SearchView> with ThemeHelpers {
                                                 fontWeight: FontWeight.normal,
                                                 color: context.theme.colorScheme.onSurface),
                                             overflow: TextOverflow.ellipsis)
-                                        : Text('Filter by Sender',
+                                        : Text('Filter by Sender'.tr,
                                             style: TextStyle(
                                                 fontSize: 14,
                                                 fontWeight: FontWeight.normal,
@@ -646,7 +647,7 @@ class SearchViewState extends State<SearchView> with ThemeHelpers {
                                     showCheckmark: true,
                                     selected: isFromMe.value,
                                     checkmarkColor: context.theme.colorScheme.primary,
-                                    label: Text('From You',
+                                    label: Text('From You'.tr,
                                         style: TextStyle(
                                             fontSize: 14,
                                             fontWeight: FontWeight.normal,
@@ -663,7 +664,7 @@ class SearchViewState extends State<SearchView> with ThemeHelpers {
                                     showCheckmark: true,
                                     selected: isNotFromMe.value,
                                     checkmarkColor: context.theme.colorScheme.primary,
-                                    label: Text('Not From You',
+                                    label: Text('Not From You'.tr,
                                         style: TextStyle(
                                             fontSize: 14,
                                             fontWeight: FontWeight.normal,

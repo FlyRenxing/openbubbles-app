@@ -1,3 +1,4 @@
+import 'package:bluebubbles/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 
 class SearchBreadcrumbTile extends StatelessWidget {
@@ -20,10 +21,10 @@ class SearchBreadcrumbTile extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  '$destination',
+                  L10n.tr('$destination'),
                   style: Theme.of(context).textTheme.titleMedium,
                 ),
-                Text('$origin', style: Theme.of(context).textTheme.bodyMedium)
+                Text(L10n.tr('$origin'), style: Theme.of(context).textTheme.bodyMedium)
               ],
             ),
             const Icon(Icons.keyboard_arrow_right_outlined)

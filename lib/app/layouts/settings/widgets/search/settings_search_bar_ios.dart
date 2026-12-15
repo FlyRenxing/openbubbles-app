@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/scheduler.dart';
+import 'package:get/get.dart';
 
 class SettingsSearchBariOS extends StatefulWidget {
   final ValueChanged<String>? onChanged;
@@ -21,7 +22,7 @@ class _SettingsSearchBariOSState extends State<SettingsSearchBariOS> {
     return CupertinoSearchTextField(
       controller: widget.controller,
       focusNode: widget.focusNode, // connect the focus node
-      placeholder: "Search Settings",
+      placeholder: "Search Settings".tr,
       placeholderStyle: TextStyle(
           color: Theme.of(context).brightness == Brightness.dark
               ? Colors.white.withValues(alpha: 0.5)

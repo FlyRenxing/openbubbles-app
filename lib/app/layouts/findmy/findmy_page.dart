@@ -100,7 +100,7 @@ class _FindMyPageState extends State<FindMyPage> with SingleTickerProviderStateM
                           margin: const EdgeInsets.symmetric(horizontal: 8),
                           child: buildBackButton(context),
                         ),
-                        Expanded(child: Text("Find My", style: context.theme.textTheme.titleLarge)),
+                        Expanded(child: Text("Find My".tr, style: context.theme.textTheme.titleLarge)),
                       ],
                     ),
                   if (!context.samsung) _buildDesktopTabBar(),
@@ -135,7 +135,7 @@ class _FindMyPageState extends State<FindMyPage> with SingleTickerProviderStateM
           controller: controller.friendsController,
           physics: kIsWeb ? const NeverScrollableScrollPhysics() : ThemeSwitcher.getScrollPhysics(),
           slivers: [
-            if (context.samsung) _buildSamsungAppBar(context, "FindMy Friends"),
+            if (context.samsung) _buildSamsungAppBar(context, "FindMy Friends".tr),
             if (!context.samsung) FindMyFriendsTabView(controller: controller),
             if (context.samsung)
               SliverToBoxAdapter(
@@ -164,7 +164,7 @@ class _FindMyPageState extends State<FindMyPage> with SingleTickerProviderStateM
           controller: controller.devicesController,
           physics: kIsWeb ? const NeverScrollableScrollPhysics() : ThemeSwitcher.getScrollPhysics(),
           slivers: [
-            if (context.samsung) _buildSamsungAppBar(context, "FindMy Devices"),
+            if (context.samsung) _buildSamsungAppBar(context, "FindMy Devices".tr),
             if (!context.samsung) FindMyDevicesTabView(controller: controller),
             if (context.samsung)
               SliverToBoxAdapter(
@@ -193,7 +193,7 @@ class _FindMyPageState extends State<FindMyPage> with SingleTickerProviderStateM
           controller: controller.itemsController,
           physics: kIsWeb ? const NeverScrollableScrollPhysics() : ThemeSwitcher.getScrollPhysics(),
           slivers: [
-            if (context.samsung) _buildSamsungAppBar(context, "FindMy Items"),
+            if (context.samsung) _buildSamsungAppBar(context, "FindMy Items".tr),
             if (!context.samsung) FindMyItemsTabView(controller: controller),
             if (context.samsung)
               SliverToBoxAdapter(
@@ -225,7 +225,7 @@ class _FindMyPageState extends State<FindMyPage> with SingleTickerProviderStateM
             mainAxisSize: MainAxisSize.min,
             children: [
               Icon(context.iOS ? CupertinoIcons.person_2 : Icons.person),
-              const Text("Friends"),
+              Text("Friends".tr),
             ],
           ),
         ),
@@ -235,7 +235,7 @@ class _FindMyPageState extends State<FindMyPage> with SingleTickerProviderStateM
             mainAxisSize: MainAxisSize.min,
             children: [
               Icon(context.iOS ? CupertinoIcons.device_desktop : Icons.devices),
-              const Text("Devices"),
+              Text("Devices".tr),
             ],
           ),
         ),
@@ -245,7 +245,7 @@ class _FindMyPageState extends State<FindMyPage> with SingleTickerProviderStateM
             mainAxisSize: MainAxisSize.min,
             children: [
               Icon(context.iOS ? CupertinoIcons.device_phone_portrait : Icons.devices),
-              const Text("Items"),
+              Text("Items".tr),
             ],
           ),
         ),
@@ -362,15 +362,15 @@ class _FindMyPageState extends State<FindMyPage> with SingleTickerProviderStateM
         destinations: [
           NavigationDestination(
             icon: Icon(context.iOS ? CupertinoIcons.person_2 : Icons.person),
-            label: "FRIENDS",
+            label: "FRIENDS".tr,
           ),
           NavigationDestination(
             icon: Icon(context.iOS ? CupertinoIcons.device_desktop : Icons.devices),
-            label: "DEVICES",
+            label: "DEVICES".tr,
           ),
           NavigationDestination(
             icon: Icon(context.iOS ? CupertinoIcons.headphones : Icons.earbuds),
-            label: "ITEMS",
+            label: "ITEMS".tr,
           ),
         ],
         onDestinationSelected: (page) {

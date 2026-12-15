@@ -1,4 +1,5 @@
 import 'package:bluebubbles/helpers/helpers.dart';
+import 'package:bluebubbles/l10n/l10n.dart';
 import 'package:bluebubbles/services/services.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
@@ -60,7 +61,7 @@ class SettingsTile extends StatelessWidget {
                   ),
             title: title != null
                 ? Text(
-                    title!,
+                    L10n.tr(title!),
                     style: context.theme.textTheme.bodyLarge,
                   )
                 : null,
@@ -80,7 +81,7 @@ class SettingsTile extends StatelessWidget {
                   ),
             subtitle: subtitle != null
                 ? Text(
-                    subtitle!,
+                    L10n.tr(subtitle!),
                     style: context.theme.textTheme.bodySmall!.copyWith(
                         color: context.theme.colorScheme.onSurfaceVariant.withValues(alpha: 0.75), height: 1.5),
                   )

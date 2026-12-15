@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:universal_io/io.dart';
 import 'package:video_player/video_player.dart';
@@ -140,7 +141,7 @@ class _CameraScreenState extends State<CameraScreen> {
                   children: [
                     TextButton.icon(
                       icon: const Icon(Icons.refresh, color: Colors.white),
-                      label: const Text('Retake', style: TextStyle(color: Colors.white, fontSize: 16)),
+                      label: Text('Retake'.tr, style: const TextStyle(color: Colors.white, fontSize: 16)),
                       onPressed: () {
                         _previewTransformController.value = Matrix4.identity();
                         setState(() => _previewFile = null);
@@ -149,7 +150,7 @@ class _CameraScreenState extends State<CameraScreen> {
                     ),
                     TextButton.icon(
                       icon: const Icon(Icons.check_circle_outline, color: Colors.white),
-                      label: const Text('Use', style: TextStyle(color: Colors.white, fontSize: 16)),
+                      label: Text('Use'.tr, style: const TextStyle(color: Colors.white, fontSize: 16)),
                       onPressed: () => Navigator.of(context).pop(file),
                     ),
                   ],

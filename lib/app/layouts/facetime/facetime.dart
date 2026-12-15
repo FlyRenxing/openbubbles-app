@@ -172,7 +172,7 @@ class _FaceTimePanelState extends State<FaceTimePanel> with ThemeHelpers {
                     Padding(
                       padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 30),
                       child: Text(
-                        "No Calls! Users can add you to FaceTime calls. They'll show up here, where you can join them.",
+                        "No Calls! Users can add you to FaceTime calls. They'll show up here, where you can join them.".tr,
                         style: context.textTheme.bodyMedium!,
                       ),
                     ),

@@ -47,7 +47,7 @@ class _ChatOptionsState extends State<ChatOptions> with ThemeHelpers {
         children: [
           Padding(
             padding: const EdgeInsets.only(left: 15.0, bottom: 5.0),
-            child: Text("OPTIONS & ACTIONS",
+            child: Text("OPTIONS & ACTIONS".tr,
                 style: context.theme.textTheme.bodyMedium!.copyWith(color: context.theme.colorScheme.outline)),
           ),
           SettingsSection(

@@ -293,13 +293,13 @@ class TextFieldComponentState extends State<TextFieldComponent> {
                           isDense: true,
                           isCollapsed: true,
                           hintText: isChatCreator
-                              ? "New Message"
+                              ? "New Message".tr
                               : SettingsSvc.settings.recipientAsPlaceholder.value == true
                                   ? isRecording
                                       ? ""
                                       : chatTitle ?? ""
                                   : (chat!.isTextForwarding && !isRecording)
-                                      ? "Text Forwarding"
+                                      ? "Text Forwarding".tr
                                       : (!isRecording) // Only show iMessage when not recording
                                           ? "iMessage"
                                           : "",

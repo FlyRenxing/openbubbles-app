@@ -101,7 +101,7 @@ class ConversationTileController extends StatefulController {
             actions: <Widget>[
               TextButton(
                 child: Text(
-                  "Close",
+                  "Close".tr,
                   style: context.theme.textTheme.bodyLarge!.copyWith(color: context.theme.colorScheme.primary),
                 ),
                 onPressed: () {
@@ -110,7 +110,7 @@ class ConversationTileController extends StatefulController {
               ),
               TextButton(
                 child: Text(
-                  "Recover",
+                  "Recover".tr,
                   style: context.theme.textTheme.bodyLarge!.copyWith(color: context.theme.colorScheme.primary),
                 ),
                 onPressed: () async {
@@ -125,7 +125,7 @@ class ConversationTileController extends StatefulController {
               ),
               TextButton(
                 child: Text(
-                  "Delete",
+                  "Delete".tr,
                   style: context.theme.textTheme.bodyLarge!.copyWith(color: Colors.red[700]),
                 ),
                 onPressed: () async {
@@ -454,7 +454,7 @@ class _ChatSubtitleState extends CustomState<ChatSubtitle, void, ConversationTil
         final draftBody = hasDraftText ? draftText : 'Attachment';
         subtitleSpan = TextSpan(children: [
           TextSpan(
-            text: 'Draft: ',
+            text: 'Draft: '.tr,
             style: widget.style.copyWith(
               color: context.theme.colorScheme.error,
               fontStyle: FontStyle.normal,
@@ -465,7 +465,7 @@ class _ChatSubtitleState extends CustomState<ChatSubtitle, void, ConversationTil
       } else {
         subtitleSpan = TextSpan(
           children: MessageHelper.buildEmojiText(
-            "${!iOS && isFromMe ? "You: " : ""}$_subtitle",
+            "${!iOS && isFromMe ? "You: ".tr : ""}$_subtitle",
             widget.style.copyWith(fontStyle: !iOS && !material && !isDelivered ? FontStyle.italic : null),
           ),
         );

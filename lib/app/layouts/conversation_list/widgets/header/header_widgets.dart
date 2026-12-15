@@ -8,6 +8,7 @@ import 'package:bluebubbles/app/layouts/settings/pages/misc/shared_streams_panel
 import 'package:bluebubbles/app/layouts/settings/pages/passwords/passwords_panel.dart';
 import 'package:bluebubbles/app/layouts/settings/pages/profile/profile_panel.dart';
 import 'package:bluebubbles/helpers/helpers.dart';
+import 'package:bluebubbles/l10n/l10n.dart';
 import 'package:bluebubbles/app/layouts/conversation_list/pages/conversation_list.dart';
 import 'package:bluebubbles/app/layouts/settings/settings_page.dart';
 import 'package:bluebubbles/app/layouts/setup/setup_view.dart';
@@ -37,13 +38,13 @@ class HeaderText extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.only(right: 10.0),
       child: AutoSizeText(
-        controller.showArchivedChats
+        L10n.tr(controller.showArchivedChats
             ? "Archive"
             : controller.showUnknownSenders
                 ? "Unknown Senders"
                 : controller.showDeletedMessages
                     ? "Recently Deleted"
-                    : "Messages",
+                    : "Messages"),
         style: context.textTheme.headlineLarge!.copyWith(
           color: context.theme.colorScheme.onSurface,
           fontWeight: FontWeight.w600,
@@ -187,7 +188,7 @@ class _MaterialAvatarMenuState extends State<MaterialAvatarMenu> {
                                         mainAxisSize: MainAxisSize.min,
                                         children: [
                                           Text(
-                                            userName.isNotEmpty ? userName : 'My Account',
+                                            userName.isNotEmpty ? userName : 'My Account'.tr,
                                             style: overlayContext.theme.textTheme.titleSmall?.copyWith(
                                               color: overlayContext.theme.colorScheme.onSurfaceVariant,
                                               fontWeight: FontWeight.w600,
@@ -197,7 +198,7 @@ class _MaterialAvatarMenuState extends State<MaterialAvatarMenu> {
                                           ),
                                           const SizedBox(height: 2),
                                           Text(
-                                            iCloudAccount.isNotEmpty ? iCloudAccount : 'Tap to open profile',
+                                            iCloudAccount.isNotEmpty ? iCloudAccount : 'Tap to open profile'.tr,
                                             style: overlayContext.theme.textTheme.bodySmall?.copyWith(
                                               color: overlayContext.theme.colorScheme.onSurfaceVariant
                                                   .withValues(alpha: 0.6),
@@ -451,7 +452,7 @@ class _MenuItemRow extends StatelessWidget {
                 ),
                 const SizedBox(width: 16),
                 Text(
-                  label,
+                  L10n.tr(label),
                   style: context.theme.textTheme.bodyLarge?.copyWith(
                     color: context.theme.colorScheme.onSurfaceVariant,
                   ),
@@ -499,7 +500,7 @@ class CupertinoOverflowMenu extends StatelessWidget {
       itemBuilder: (context) => [
         PullDownMenuHeader(
           itemTheme: itemTheme,
-          title: SettingsSvc.settings.redactedMode.value ? "User Name" : userName,
+          title: SettingsSvc.settings.redactedMode.value ? "User Name".tr : userName,
           icon: CupertinoIcons.chevron_right,
           leadingBuilder: (context, constraints) {
             return Container(
@@ -507,84 +508,84 @@ class CupertinoOverflowMenu extends StatelessWidget {
                 child: const ContactAvatarWidget(
                     size: 50, preferHighResAvatar: true, borderThickness: 0.1, editable: false, fontSize: 16));
           },
-          subtitle: "Tap to open profile",
+          subtitle: "Tap to open profile".tr,
           onTap: () => goToProfile(context),
         ),
         PullDownMenuItem(
           itemTheme: itemTheme,
-          title: 'Mark All As Read',
+          title: 'Mark All As Read'.tr,
           icon: CupertinoIcons.check_mark_circled,
           onTap: ChatsSvc.markAllAsRead,
         ),
         PullDownMenuItem(
           itemTheme: itemTheme,
-          title: 'Recently Deleted',
+          title: 'Recently Deleted'.tr,
           icon: CupertinoIcons.delete,
           onTap: () => goToRecentlyDeleted(context),
         ),
         if (filterUnknownSenders)
           PullDownMenuItem(
             itemTheme: itemTheme,
-            title: 'Unknown Senders',
+            title: 'Unknown Senders'.tr,
             icon: CupertinoIcons.person_crop_circle_badge_xmark,
             onTap: () => goToUnknownSenders(context),
           ),
         if (BackendSvc.supportsFindMy())
           PullDownMenuItem(
             itemTheme: itemTheme,
-            title: 'Map',
+            title: 'Map'.tr,
             icon: CupertinoIcons.location,
             onTap: () => goToFindMy(context),
           ),
         if (PushSvc.state?.icloudServices?.sharedstreams != null)
           PullDownMenuItem(
             itemTheme: itemTheme,
-            title: 'Shared Albums',
+            title: 'Shared Albums'.tr,
             icon: CupertinoIcons.photo,
             onTap: () => goToSharedStreams(context),
           ),
         PullDownMenuItem(
           itemTheme: itemTheme,
-          title: 'Video Calls',
+          title: 'Video Calls'.tr,
           icon: CupertinoIcons.video_camera,
           onTap: () => goToFaceTime(context),
         ),
         if (PushSvc.state?.icloudServices?.keychain != null)
           PullDownMenuItem(
             itemTheme: itemTheme,
-            title: 'Passwords',
+            title: 'Passwords'.tr,
             icon: Icons.key,
             onTap: () => goToPasswords(context),
           ),
         if (extraItems)
           PullDownMenuItem(
             itemTheme: itemTheme,
-            title: 'Search',
+            title: 'Search'.tr,
             icon: CupertinoIcons.search,
             onTap: () => goToSearch(context),
           ),
         if (extraItems && moveChatCreatorToHeader)
           PullDownMenuItem(
               itemTheme: itemTheme,
-              title: 'New Chat',
+              title: 'New Chat'.tr,
               icon: CupertinoIcons.plus,
               onTap: () => controller?.openNewChatCreator(context)),
         PullDownMenuItem(
           itemTheme: itemTheme,
-          title: 'Archived',
+          title: 'Archived'.tr,
           icon: CupertinoIcons.archivebox,
           onTap: () => goToArchived(context),
         ),
         PullDownMenuItem(
           itemTheme: itemTheme,
-          title: 'Settings',
+          title: 'Settings'.tr,
           icon: CupertinoIcons.gear,
           onTap: () => goToSettings(context),
         ),
         if (kIsWeb)
           PullDownMenuItem(
             itemTheme: itemTheme,
-            title: 'Logout',
+            title: 'Logout'.tr,
             icon: CupertinoIcons.power,
             onTap: () => logout(context),
           ),

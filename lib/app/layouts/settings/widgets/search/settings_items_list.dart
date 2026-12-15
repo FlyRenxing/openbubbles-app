@@ -233,6 +233,7 @@ List<Widget> buildSettingItemList({
     SearchableSettingItem(
         title: "Appearance Settings",
         searchTags: [
+          "Language",
           "Dark Mode",
           "Light Mode",
           "Theme Studio",

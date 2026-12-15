@@ -1,5 +1,6 @@
 import 'package:bluebubbles/app/layouts/settings/widgets/content/settings_leading_icon.dart';
 import 'package:bluebubbles/helpers/helpers.dart';
+import 'package:bluebubbles/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -38,7 +39,7 @@ class SettingsSwitch extends StatelessWidget {
           minVerticalPadding: 10,
           horizontalTitleGap: 10,
           title: Text(
-            title,
+            L10n.tr(title),
             style: context.theme.textTheme.bodyLarge,
           ),
           leading: leading == null
@@ -54,7 +55,7 @@ class SettingsSwitch extends StatelessWidget {
           ),
           subtitle: subtitle != null
               ? Text(
-                  subtitle!,
+                  L10n.tr(subtitle!),
                   style: context.theme.textTheme.bodySmall!
                       .copyWith(color: context.theme.colorScheme.onSurfaceVariant.withValues(alpha: 0.75), height: 1.5),
                 )

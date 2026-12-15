@@ -1,4 +1,5 @@
 import 'package:bluebubbles/helpers/helpers.dart';
+import 'package:bluebubbles/l10n/l10n.dart';
 import 'package:bluebubbles/services/services.dart';
 import 'package:flutter/material.dart';
 
@@ -25,7 +26,7 @@ class SettingsHeader extends StatelessWidget {
       color: Colors.transparent,
       child: Padding(
         padding: EdgeInsets.only(bottom: 8.0, left: SettingsSvc.settings.skin.value == Skins.iOS ? 30 : 15),
-        child: Text(text.psCapitalize,
+        child: Text(L10n.tr(text).psCapitalize,
             style: SettingsSvc.settings.skin.value == Skins.iOS ? iosSubtitle : materialSubtitle),
       ),
     );

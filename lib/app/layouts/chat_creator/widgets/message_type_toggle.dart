@@ -29,8 +29,8 @@ class MessageTypeToggle extends StatelessWidget {
         selectedColor: context.theme.colorScheme.bubble(context, selectedService.isIMessageService),
         isSelected: [selectedService == ChatServiceType.iMessage, selectedService == ChatServiceType.sms],
         onPressed: onToggle,
-        children: const [
-          Row(
+        children: [
+          const Row(
             children: [
               Padding(
                 padding: EdgeInsets.all(8.0),
@@ -42,10 +42,10 @@ class MessageTypeToggle extends StatelessWidget {
           Row(
             children: [
               Padding(
-                padding: EdgeInsets.all(8.0),
-                child: Text("Text Message"),
+                padding: const EdgeInsets.all(8.0),
+                child: Text("Text Message".tr),
               ),
-              Icon(Icons.messenger_outline, size: 16),
+              const Icon(Icons.messenger_outline, size: 16),
             ],
           ),
         ],

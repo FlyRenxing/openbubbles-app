@@ -91,7 +91,7 @@ class _MessagePropertiesState extends State<MessageProperties> with ThemeHelpers
     }
     if (widget.part.isEdited) {
       properties.add(TextSpan(
-          text: "Edited",
+          text: "Edited".tr,
           recognizer: TapGestureRecognizer()
             ..onTap = () {
               controller.showEdits.toggle();
@@ -99,16 +99,16 @@ class _MessagePropertiesState extends State<MessageProperties> with ThemeHelpers
     }
     if (message.verificationFailed) {
       properties.add(TextSpan(
-          text: "Verification failed",
+          text: "Verification failed".tr,
           style: TextStyle(color: context.theme.colorScheme.error),
           recognizer: TapGestureRecognizer()
             ..onTap = () {
               showDialog(
                 context: Get.context!,
                 builder: (context) => AlertDialog(
-                  title: const Text('Verification failed'),
+                  title: Text('Verification failed'.tr),
                   content: Text(
-                    "The authenticity of this message could not be verified when it was received.",
+                    "The authenticity of this message could not be verified when it was received.".tr,
                     style: Get.textTheme.bodyLarge,
                   ),
                   actions: <Widget>[

@@ -7,6 +7,7 @@ import 'package:bluebubbles/database/database.dart';
 import 'package:bluebubbles/database/models.dart';
 import 'package:bluebubbles/app/wrappers/bb_app_bar.dart';
 import 'package:bluebubbles/helpers/helpers.dart';
+import 'package:bluebubbles/l10n/l10n.dart';
 import 'package:bluebubbles/app/layouts/conversation_list/pages/conversation_list.dart';
 import 'package:bluebubbles/app/layouts/conversation_list/widgets/tile/conversation_tile.dart';
 import 'package:bluebubbles/app/layouts/conversation_list/widgets/tile/pinned_conversation_tile.dart';
@@ -309,7 +310,7 @@ class CupertinoConversationListState extends State<CupertinoConversationList> wi
                                   Padding(
                                     padding: const EdgeInsets.all(8.0),
                                     child: Text(
-                                      !loaded
+                                      L10n.tr(!loaded
                                           ? "Loading chats..."
                                           : showArchived
                                               ? "You have no archived chats"
@@ -317,7 +318,7 @@ class CupertinoConversationListState extends State<CupertinoConversationList> wi
                                                   ? "You have no messages from unknown senders :)"
                                                   : showDeleted
                                                       ? "You have no deleted chats"
-                                                      : "Future chats will show here",
+                                                      : "Future chats will show here"),
                                       style: context.textTheme.labelLarge,
                                       textAlign: TextAlign.center,
                                     ),
@@ -416,7 +417,7 @@ class CupertinoConversationListState extends State<CupertinoConversationList> wi
                     children: [
                       Center(
                         child: Text(
-                          'Start chatting',
+                          'Start chatting'.tr,
                           style: TextStyle(
                             fontSize: 32.0,
                             fontWeight: FontWeight.bold,
@@ -426,7 +427,7 @@ class CupertinoConversationListState extends State<CupertinoConversationList> wi
                       ),
                       const SizedBox(height: 32),
                       Text(
-                        "You can be reached on iMessage at",
+                        "You can be reached on iMessage at".tr,
                         style: context.theme.textTheme.bodyLarge!
                             .apply(fontSizeDelta: 1.5, color: context.theme.colorScheme.onSurface)
                             .copyWith(height: 2),
@@ -454,7 +455,7 @@ class CupertinoConversationListState extends State<CupertinoConversationList> wi
                                 Icon(Icons.add, color: context.theme.colorScheme.onSurface),
                                 const SizedBox(width: 5),
                                 Text(
-                                  "Add your number",
+                                  "Add your number".tr,
                                   style: context.theme.textTheme.titleMedium
                                       ?.apply(color: context.theme.colorScheme.onSurface),
                                 ),
@@ -469,7 +470,7 @@ class CupertinoConversationListState extends State<CupertinoConversationList> wi
                           child: Align(
                             alignment: Alignment.centerLeft,
                             child: Text(
-                              "Start Chatting",
+                              "Start Chatting".tr,
                               style: context.theme.textTheme.titleMedium?.apply(
                                 color: context.theme.colorScheme.onSurface,
                                 heightDelta: 1,

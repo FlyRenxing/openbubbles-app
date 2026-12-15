@@ -1,3 +1,4 @@
+import 'package:bluebubbles/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -20,7 +21,7 @@ class SettingsSubtitle extends StatelessWidget {
       child: ListTile(
         title: subtitle != null
             ? Text(
-                subtitle!,
+                L10n.tr(subtitle!),
                 style: context.theme.textTheme.bodySmall!
                     .copyWith(color: context.theme.colorScheme.onSurfaceVariant.withValues(alpha: 0.75)),
                 maxLines: unlimitedSpace ? 100 : 2,

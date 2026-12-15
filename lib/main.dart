@@ -9,6 +9,7 @@ import 'package:bluebubbles/app/wrappers/bb_scaffold.dart';
 import 'package:bluebubbles/app/components/custom/custom_error_box.dart';
 import 'package:bluebubbles/helpers/backend/startup_tasks.dart';
 import 'package:bluebubbles/helpers/helpers.dart';
+import 'package:bluebubbles/l10n/l10n.dart';
 import 'package:bluebubbles/services/network/http_overrides.dart';
 import 'package:bluebubbles/utils/logger/logger.dart';
 import 'package:bluebubbles/services/network/backend_service.dart';
@@ -25,6 +26,7 @@ import 'package:easy_debounce/easy_debounce.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter/scheduler.dart' hide Priority;
 import 'package:flutter/services.dart';
 import 'package:flutter_acrylic/flutter_acrylic.dart';
@@ -72,6 +74,7 @@ Future<Null> initApp(bool bubble, List<String> arguments) async {
   runZonedGuarded<Future<void>>(() async {
     WidgetsFlutterBinding.ensureInitialized();
     await StartupTasks.initStartupServices(isBubble: bubble);
+    await AppLocaleService.instance.init();
 
     /* ----- RANDOM STUFF INITIALIZATION ----- */
     HttpOverrides.global = CustomHttpContext();
@@ -302,6 +305,11 @@ class Main extends StatelessWidget {
       builder: (theme, darkTheme) => GetMaterialApp(
         debugShowCheckedModeBanner: false,
         title: 'BlueBubbles',
+        translations: AppTranslations(),
+        locale: AppLocaleService.instance.resolvedLocale,
+        fallbackLocale: AppLocaleService.enUsLocale,
+        supportedLocales: AppLocaleService.supportedLocales,
+        localizationsDelegates: GlobalMaterialLocalizations.delegates,
         theme: theme.copyWith(
           appBarTheme: theme.appBarTheme.copyWith(elevation: 0.0),
           dialogTheme: DialogThemeData(
@@ -385,7 +393,7 @@ class Main extends StatelessWidget {
                         isAuthing = true;
                         localAuth
                             .authenticate(
-                          localizedReason: 'Please authenticate to unlock BlueBubbles',
+                          localizedReason: 'Please authenticate to unlock BlueBubbles'.tr,
                           persistAcrossBackgrounding: true,
                         )
                             .then((result) {
@@ -411,7 +419,7 @@ class Main extends StatelessWidget {
                               Padding(
                                 padding: const EdgeInsets.symmetric(horizontal: 20.0),
                                 child: Text(
-                                  "BlueBubbles is currently locked. Please unlock to access your messages.",
+                                  "BlueBubbles is currently locked. Please unlock to access your messages.".tr,
                                   style: context.theme.textTheme.titleLarge,
                                   textAlign: TextAlign.center,
                                 ),
@@ -428,7 +436,7 @@ class Main extends StatelessWidget {
                                     onTap: () async {
                                       final localAuth = LocalAuthentication();
                                       bool didAuthenticate = await localAuth.authenticate(
-                                        localizedReason: 'Please authenticate to unlock BlueBubbles',
+                                        localizedReason: 'Please authenticate to unlock BlueBubbles'.tr,
                                         persistAcrossBackgrounding: true,
                                       );
                                       if (didAuthenticate) {
@@ -524,7 +532,7 @@ class _HomeState extends State<Home> with WidgetsBindingObserver, TrayListener {
       ErrorWidget.builder = (FlutterErrorDetails error) {
         Logger.error("An unexpected error occurred when rendering.", error: error.exception, trace: error.stack);
         return CustomErrorWidget(
-          "An unexpected error occurred when rendering.",
+          "An unexpected error occurred when rendering.".tr,
         );
       };
       /* ----- SERVER VERSION CHECK ----- */
@@ -648,6 +656,12 @@ class _HomeState extends State<Home> with WidgetsBindingObserver, TrayListener {
     super.dispose();
   }
 
+  @override
+  void didChangeLocales(List<Locale>? locales) {
+    super.didChangeLocales(locales);
+    AppLocaleService.instance.handleSystemLocaleChanged();
+  }
+
   /// Just in case the theme doesn't change automatically
   /// Workaround for adaptive_theme issue #32
   @override
@@ -734,7 +748,7 @@ Future<void> setSystemTrayContextMenu({bool windowHidden = false}) async {
     st.Menu menu = st.Menu();
     menu.buildFrom([
       st.MenuItemLabel(
-        label: windowHidden ? 'Show App' : 'Hide App',
+        label: windowHidden ? 'Show App'.tr : 'Hide App'.tr,
         onClicked: (st.MenuItemBase menuItem) async {
           if (windowHidden) {
             await windowManager.show();
@@ -745,7 +759,7 @@ Future<void> setSystemTrayContextMenu({bool windowHidden = false}) async {
       ),
       st.MenuSeparator(),
       st.MenuItemLabel(
-        label: 'Close App',
+        label: 'Close App'.tr,
         onClicked: (_) async {
           if (await windowManager.isPreventClose()) {
             await windowManager.setPreventClose(false);
@@ -759,9 +773,9 @@ Future<void> setSystemTrayContextMenu({bool windowHidden = false}) async {
   } else {
     await trayManager.setContextMenu(Menu(
       items: [
-        MenuItem(label: windowHidden ? 'Show App' : 'Hide App', key: windowHidden ? 'show_app' : 'hide_app'),
+        MenuItem(label: windowHidden ? 'Show App'.tr : 'Hide App'.tr, key: windowHidden ? 'show_app' : 'hide_app'),
         MenuItem.separator(),
-        MenuItem(label: 'Close App', key: 'close_app'),
+        MenuItem(label: 'Close App'.tr, key: 'close_app'),
       ],
     ));
   }

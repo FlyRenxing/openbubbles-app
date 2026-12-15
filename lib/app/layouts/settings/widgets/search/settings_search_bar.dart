@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:bluebubbles/app/layouts/settings/widgets/search/settings_search_bar_ios.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:get/get.dart';
 
 class SettingsSearchBar extends StatefulWidget {
   final ValueChanged<String>? onChanged;
@@ -32,7 +33,9 @@ class _SettingsSearchBarState extends State<SettingsSearchBar> {
       return;
     }
 
-    if (query.trim().length < 3) return;
+    final trimmed = query.trim();
+    final hasNonAscii = trimmed.runes.any((r) => r > 127);
+    if (!hasNonAscii && trimmed.length < 3) return;
 
     _debounceTimer = Timer(const Duration(milliseconds: 500), () {
       widget.onChanged?.call(searchValue);
@@ -86,7 +89,7 @@ class _SettingsSearchBarState extends State<SettingsSearchBar> {
               // material themed search bar
               controller: _controller,
               focusNode: _focusNode,
-              hintText: 'Search Settings',
+              hintText: 'Search Settings'.tr,
               hintStyle: MaterialStateProperty.all(
                 TextStyle(
                   color: Theme.of(context).brightness == Brightness.dark

@@ -4,6 +4,7 @@ import 'package:bluebubbles/app/state/message_state.dart';
 import 'package:bluebubbles/app/state/message_state_scope.dart';
 import 'package:bluebubbles/app/state/chat_state_scope.dart';
 import 'package:bluebubbles/helpers/helpers.dart';
+import 'package:bluebubbles/l10n/l10n.dart';
 import 'package:bluebubbles/database/models.dart';
 import 'package:bluebubbles/services/services.dart';
 import 'package:flutter/material.dart';
@@ -77,7 +78,7 @@ class _DeliveredIndicatorState extends State<DeliveredIndicator> with ThemeHelpe
   List<InlineSpan> buildTwoPiece(String action, String? date) {
     return [
       TextSpan(
-        text: "$action ",
+        text: "${L10n.tr(action)} ",
         style: context.theme.textTheme.labelSmall!
             .copyWith(fontWeight: FontWeight.w600, color: context.theme.colorScheme.outline),
       ),

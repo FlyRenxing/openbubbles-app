@@ -21,6 +21,8 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
+  flutter_localizations:
+    sdk: flutter
   adaptive_theme: ^3.7.1+2
   animated_size_and_fade: ^5.1.1
   animations: ^2.0.11

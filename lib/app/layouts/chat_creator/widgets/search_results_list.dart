@@ -112,7 +112,7 @@ class SearchResultsList extends StatelessWidget {
               child: Padding(
                 padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
                 child: Text(
-                  'New Message',
+                  'New Message'.tr,
                   style: context.theme.textTheme.labelLarge?.copyWith(
                     color: context.theme.colorScheme.outline,
                     fontWeight: FontWeight.w600,
@@ -140,11 +140,13 @@ class SearchResultsList extends StatelessWidget {
                       ),
                     ),
                     title: Text(
-                      'Send to "${query.isEmail ? query : controller.normalizeToE164(query)}"',
+                      'Send to "@address"'.trParams(
+                        {'address': query.isEmail ? query : controller.normalizeToE164(query)},
+                      ),
                       style: context.theme.textTheme.bodyMedium,
                     ),
                     subtitle: Text(
-                      query.isEmail ? 'Email address' : 'Phone number',
+                      query.isEmail ? 'Email address'.tr : 'Phone number'.tr,
                       style: context.theme.textTheme.bodySmall?.copyWith(
                         color: context.theme.colorScheme.outline,
                       ),
@@ -163,7 +165,7 @@ class SearchResultsList extends StatelessWidget {
               child: Padding(
                 padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
                 child: Text(
-                  'Conversations',
+                  'Conversations'.tr,
                   style: context.theme.textTheme.labelLarge?.copyWith(
                     color: context.theme.colorScheme.outline,
                     fontWeight: FontWeight.w600,
@@ -182,7 +184,7 @@ class SearchResultsList extends StatelessWidget {
                       Padding(
                         padding: const EdgeInsets.all(8.0),
                         child: Text(
-                          'Loading existing chats...',
+                          'Loading existing chats...'.tr,
                           style: context.theme.textTheme.labelLarge,
                         ),
                       ),
@@ -234,7 +236,7 @@ class SearchResultsList extends StatelessWidget {
               child: Padding(
                 padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
                 child: Text(
-                  'Contacts',
+                  'Contacts'.tr,
                   style: context.theme.textTheme.labelLarge?.copyWith(
                     color: context.theme.colorScheme.outline,
                     fontWeight: FontWeight.w600,
@@ -271,7 +273,7 @@ class SearchResultsList extends StatelessWidget {
                     ),
                     const SizedBox(height: 12),
                     Text(
-                      'No results for "$query"',
+                      'No results for "@query"'.trParams({'query': query}),
                       style: context.theme.textTheme.bodyMedium?.copyWith(
                         color: context.theme.colorScheme.outline,
                       ),
